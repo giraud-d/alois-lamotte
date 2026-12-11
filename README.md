@@ -30,6 +30,18 @@ pnpm run dev
 pnpm run dev -- --open
 ```
 
+### End-to-end tests (Playwright)
+
+```bash
+pnpm exec playwright install chromium   # once
+pnpm test:e2e                           # build + preview + run every test (desktop & mobile)
+pnpm test:e2e:ui                        # interactive mode
+pnpm test:e2e:update                    # accept intended visual changes (screenshot baselines)
+```
+
+The HTML report is written to `playwright-report/` (`pnpm exec playwright show-report`).
+Screenshot tests are skipped with `--headed`: a visible window renders differently from the headless baselines.
+
 ### Generate optimized images
 
 > You can use `install.sh` to install tools
@@ -57,9 +69,12 @@ This ensures all static images are correctly served in production.
 
 ### Configuration on Cloudflare Worker
 
+`build:ci` runs the Playwright tests before `vite build`: a failing test fails the build, so nothing is deployed.
+Screenshot tests are skipped there (local only).
+
 ```
 Configuration de build
-Commande de build:PUBLIC_STATIC_ASSET_BASE_URL="https://r2.alois-lamotte.com" npm run build
+Commande de build:PUBLIC_STATIC_ASSET_BASE_URL="https://r2.alois-lamotte.com" npm run build:ci
 Sortie du build:.svelte-kit/cloudflare
 Répertoire racine:
 Commentaires du build:Activé
