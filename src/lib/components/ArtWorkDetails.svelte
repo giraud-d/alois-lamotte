@@ -2,50 +2,44 @@
 	import { type ArtWork, ArtWorkStatus } from '$lib/models/ArtWork';
 	import { writable } from 'svelte/store';
 	import { onMount } from 'svelte';
+	import ArtWorkViewer from '$lib/components/ArtWorkViewer.svelte';
+	import { sizedView } from '$lib/imageSizes';
 	import { t } from '$lib/data/translations';
 
 	let {
 		artWork,
-		isModalOpen = false,
 		showContact = true,
 		previousPage,
 		nextPage
 	}: {
 		artWork: ArtWork;
-		isModalOpen?: boolean;
 		showContact?: boolean;
 		previousPage: () => void;
 		nextPage: () => void;
 	} = $props();
 
 	let canContact: boolean = $derived(showContact && (artWork.status === ArtWorkStatus.TO_SELL || !!artWork.printAvailable));
+	let isViewerOpen = $state(false);
 	let currentViewIndex = $state(0);
+	let viewerTrigger: HTMLButtonElement;
 	let containerRatio = writable('1/1');
 	let imgElement: HTMLImageElement;
 	let touchStartX = 0;
 
-	function openModal() {
-		isModalOpen = true;
-		document.body.classList.add('modal-open');
-	}
-
-	function closeModal() {
-		isModalOpen = false;
-		document.body.classList.remove('modal-open');
+	function closeViewer() {
+		isViewerOpen = false;
+		// Safari does not focus a clicked button, so the dialog cannot always restore focus itself.
+		viewerTrigger.focus();
 	}
 
 	function handleKeyDown(e: KeyboardEvent) {
-		// Enter on a focused link must follow the link, not open the fullscreen viewer.
-		if (e.key === 'Enter' && e.target instanceof Element && e.target.closest('a')) return;
+		// The open viewer handles its own keys.
+		if (isViewerOpen) return;
 
 		if (e.key === 'ArrowLeft') {
 			handleToLeft();
 		} else if (e.key === 'ArrowRight') {
 			handleToRight();
-		} else if (e.key === 'Escape' && isModalOpen) {
-			closeModal();
-		} else if ((e.key === 'Enter' || e.key === ' ') && !isModalOpen) {
-			openModal();
 		}
 	}
 
@@ -54,6 +48,7 @@
 	}
 
 	function handleTouchEnd(e: TouchEvent) {
+		if (isViewerOpen) return;
 		const touchEndX = e.changedTouches[0].clientX;
 		const diff = touchEndX - touchStartX;
 		const SWIPE_THRESHOLD = 160;
@@ -99,9 +94,27 @@
 
 <figure class="grid grid-cols-1 gap-4 md:grid-cols-10 md:gap-8">
 	<div class="md:col-span-6">
-		<div class="max-h-[84vh] w-full" style="aspect-ratio: {$containerRatio}">
-			<button class="h-full w-full cursor-pointer border-0 bg-transparent p-0" onclick={openModal} aria-label="Afficher {artWork.title} en plein écran">
-				<img src={artWork.views[currentViewIndex]} alt={artWork.title} class="h-full w-full object-contain" bind:this={imgElement} onload={handleImageLoad} />
+		<!-- At most 84vh high, limited through the width so the box, and the icon in its corner, hug the image. -->
+		<div class="mx-auto w-full" style="aspect-ratio: {$containerRatio}; max-width: calc(84vh * {$containerRatio})">
+			<button
+				bind:this={viewerTrigger}
+				class="relative h-full w-full cursor-zoom-in border-0 bg-transparent p-0"
+				onclick={() => (isViewerOpen = true)}
+				aria-haspopup="dialog"
+				aria-label="Afficher {artWork.title} en plein écran"
+			>
+				<img
+					src={sizedView(artWork.views[currentViewIndex], 'web')}
+					alt={artWork.title}
+					class="h-full w-full object-contain"
+					bind:this={imgElement}
+					onload={handleImageLoad}
+				/>
+				<span class="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white" aria-hidden="true">
+					<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
+					</svg>
+				</span>
 			</button>
 		</div>
 	</div>
@@ -147,7 +160,7 @@
 			<div class="flex gap-2 overflow-x-auto pb-4 pt-4 md:gap-4">
 				{#each artWork.views as view, i}
 					<button class="relative h-16 w-16 flex-shrink-0 first:ml-1 md:h-24 md:w-24" onclick={() => (currentViewIndex = i)} aria-label="Vue {i + 1}">
-						<img src={view} alt="" class="h-full w-full rounded-md object-cover {currentViewIndex === i ? 'ring-2 ring-black' : ''}" />
+						<img src={sizedView(view, 'thumb')} alt="" class="h-full w-full rounded-md object-cover {currentViewIndex === i ? 'ring-2 ring-black' : ''}" />
 					</button>
 				{/each}
 			</div>
@@ -155,27 +168,12 @@
 	</figcaption>
 </figure>
 
-{#if isModalOpen}
-	<dialog class="modal-backdrop fixed inset-0 z-50 flex h-screen w-screen items-center justify-center bg-black" aria-modal="true" open>
-		<div class="flex h-full w-full cursor-default items-center justify-center border-0 bg-black p-4">
-			<button
-				class="absolute right-2 top-2 p-4 text-8xl text-white transition-opacity hover:opacity-75 md:right-4 md:top-4 md:p-8 md:text-8xl"
-				onclick={closeModal}
-				aria-label="Fermer"
-			>
-				&times;
-			</button>
-			<img src={artWork.views[currentViewIndex]} alt={artWork.title} class="max-h-[90vh] max-w-full object-contain" />
-		</div>
-	</dialog>
+{#if isViewerOpen}
+	<ArtWorkViewer title={artWork.title} views={artWork.views} bind:currentViewIndex onclose={closeViewer} />
 {/if}
 
 <style>
 	:global(body) {
 		overflow-y: scroll;
-	}
-
-	.modal-backdrop {
-		overscroll-behavior: none;
 	}
 </style>

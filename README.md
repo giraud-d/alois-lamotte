@@ -61,9 +61,9 @@ Every push on `main` is deployed automatically to Cloudflare Pages:
 
 ### Upload assets to Cloudflare R2
 
-Before or after deploying, make sure to upload all image assets:
+Before deploying, make sure to upload all image assets, otherwise the pages show broken images:
 
-- Drag and drop the full contents of the `painting` and `illustration` directories into the **R2 bucket** on Cloudflare for assets.
+- Drag and drop the full contents of the `painting` and `illustration` directories, including their `web` and `thumb` subfolders, into the **R2 bucket** on Cloudflare for assets.
 
 This ensures all static images are correctly served in production.
 

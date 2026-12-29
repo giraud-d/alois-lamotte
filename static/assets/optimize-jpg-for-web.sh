@@ -52,10 +52,29 @@ process_folder() {
   | xargs -0 -P "$(nproc)" -n 50 jpegoptim --strip-all --preserve --quiet
 }
 
+# Write lighter copies of every view: web/ (1600 px, artwork page) and thumb/ (200 px, view thumbnails).
+# The full-size originals are only loaded by the fullscreen viewer.
+generate_view_sizes() {
+  local dir=$1
+
+  mkdir -p "$dir/web" "$dir/thumb"
+
+  echo "Generating web and thumb sizes in $dir..."
+  find "$dir" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" \) ! -iname "*_preview.*" -print0 \
+  | IM="$IM" OUT="$dir" xargs -0 -P 4 -I{} bash -c '
+      name="$(basename "$1")"
+      "$IM" "$1" -resize "1600x1600>" -strip -interlace Plane -quality 82 "$OUT/web/$name"
+      "$IM" "$1" -resize "200x200^>" -strip -interlace Plane -quality 80 "$OUT/thumb/$name"
+    ' _ {}
+}
+
 process_folder "$INPUT_PAINTINGS" "$OUTPUT_PAINTINGS"
 
 process_folder "$INPUT_ILLUSTRATIONS" "$OUTPUT_ILLUSTRATIONS"
 
 process_folder "$INPUT_PROJECTS" "$OUTPUT_PROJECTS"
+
+generate_view_sizes "$OUTPUT_PAINTINGS"
+generate_view_sizes "$OUTPUT_ILLUSTRATIONS"
 
 echo "All done."
