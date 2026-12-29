@@ -3,6 +3,41 @@ import { PUBLIC_STATIC_ASSET_BASE_URL } from '$env/static/public';
 
 export const paintings: ArtWork[] = [
 	{
+		title: 'Energie 2.0',
+		description:
+			'Lors de mes études, j’effectuais fréquemment des allers-retours entre Nantes et Surzur. Une importante partie de ces trajets se déroulait à l’aube ; j’étais accompagnée d’une belle lueur rosée, les nuages devenaient flamboyants. Les éoliennes se dressent sur mon chemin, leur revêtement brillant se teinte des lumières du jour levant. Je dédie ce tableau au souvenir de ces colosses à vent qui ont autrefois ponctué ma vie.',
+		year: 2026,
+		preview: `${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/energie-2-0_preview.jpg`,
+		link: 'energie-2-0',
+		views: [`${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/energie-2-0_main.jpg`, `${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/energie-2-0_detail-1.jpg`],
+		status: ArtWorkStatus.TO_SELL,
+		printAvailable: true,
+		technique: 'Huile sur toile',
+		dimensions: { height: 60, width: 60 }
+	},
+	{
+		title: 'La ria d’Étel',
+		description:
+			'Quelques arbres au bord du jardin de la Garenne, situé sur les rives de la ria, semblent avoir succombé aux épisodes tempétueux et stress hydriques. C’est en changeant de perspective, au creux d’un tronc fendu, que l’idée de ce tableau m’est apparue.',
+		year: 2026,
+		preview: `${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/la-ria-d-etel_preview.jpg`,
+		link: 'la-ria-d-etel',
+		views: [`${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/la-ria-d-etel_main.jpg`],
+		status: ArtWorkStatus.TO_SELL,
+		technique: 'Huile sur toile',
+		dimensions: { height: 90, width: 80 }
+	},
+	{
+		title: 'Le fond de l’optimiste',
+		description:
+			'Lors d’une balade à Baden, sur un chemin littoral, nous avons découvert une plage dérobée, presque cachée. Un optimist y reposait le long de la falaise. Sa coque à fond plat, râpée par les années, laissait apparaître de nombreuses couches de peinture superposées. Cette vision a donné naissance à deux tableaux, dont celui-ci.',
+		year: 2026,
+		preview: `${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/le-fond-de-l-optimiste_preview.jpg`,
+		link: 'le-fond-de-l-optimiste',
+		views: [`${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/le-fond-de-l-optimiste_main.jpg`],
+		technique: 'Huile sur toile'
+	},
+	{
 		title: 'Celeste II',
 		description:
 			'Ce tableau entremêle deux souvenirs : un regard chargé de passion et l’image d’une lamelle de météorite observée au microscope. Les formes et les couleurs se superposent, évoquant à la fois l’infiniment petit et l’infiniment grand, le minéral et l’émotion. Entre abstraction et figuration, le regard apparaît et disparaît, comme une trace persistante dans la mémoire.',

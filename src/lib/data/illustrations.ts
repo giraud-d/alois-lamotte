@@ -3,6 +3,18 @@ import { PUBLIC_STATIC_ASSET_BASE_URL } from '$env/static/public';
 
 export const illustrations: ArtWork[] = [
 	{
+		title: 'Port-des-Barques à marée basse',
+		description:
+			'Port-des-Barques, à marée basse, à la fin de la journée. Le soleil se couche sur la Charente retirée. Au loin, à l’horizon, nous apercevons l’île Madame, qui déploie ses carrelets juchés sur les cabanes de pêche.',
+		year: 2026,
+		preview: `${PUBLIC_STATIC_ASSET_BASE_URL}/illustrations/port-des-barques-a-maree-basse_preview.jpg`,
+		link: 'port-des-barques-a-maree-basse',
+		views: [`${PUBLIC_STATIC_ASSET_BASE_URL}/illustrations/port-des-barques-a-maree-basse_main.jpg`],
+		status: ArtWorkStatus.SOLD,
+		technique: 'Crayon de couleur sur papier Canson noir',
+		dimensions: { height: 14.8, width: 21 }
+	},
+	{
 		title: 'Portrait Ada Gentile',
 		description: "Portrait réalisé pour le concours organisé par l'OSEMP.",
 		year: 2026,

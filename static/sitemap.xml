@@ -37,6 +37,21 @@
   <priority>0.25</priority>
 </url>
 <url>
+  <loc>https://alois-lamotte.com/painting/energie-2-0</loc>
+  <lastmod>2026-12-29T00:00:00+00:00</lastmod>
+  <priority>0.10</priority>
+</url>
+<url>
+  <loc>https://alois-lamotte.com/painting/la-ria-d-etel</loc>
+  <lastmod>2026-12-29T00:00:00+00:00</lastmod>
+  <priority>0.10</priority>
+</url>
+<url>
+  <loc>https://alois-lamotte.com/painting/le-fond-de-l-optimiste</loc>
+  <lastmod>2026-12-29T00:00:00+00:00</lastmod>
+  <priority>0.10</priority>
+</url>
+<url>
   <loc>https://alois-lamotte.com/painting/celeste-II</loc>
   <lastmod>2025-10-21T21:09:37+00:00</lastmod>
   <priority>0.10</priority>
@@ -119,6 +134,11 @@
 <url>
   <loc>https://alois-lamotte.com/painting/mask</loc>
   <lastmod>2025-10-21T21:09:37+00:00</lastmod>
+  <priority>0.10</priority>
+</url>
+<url>
+  <loc>https://alois-lamotte.com/illustration/port-des-barques-a-maree-basse</loc>
+  <lastmod>2026-12-29T00:00:00+00:00</lastmod>
   <priority>0.10</priority>
 </url>
 <url>
