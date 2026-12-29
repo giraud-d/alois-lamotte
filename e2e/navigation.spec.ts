@@ -16,7 +16,7 @@ test('landing page shows the intro, welcome text and featured artwork', async ({
 	await expect(page.getByRole('img', { name: /perspective pour une école d'architecture/ })).toBeVisible();
 	await expect(page.getByRole('heading', { level: 1, name: 'Bienvenue !' })).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'À la une' })).toBeVisible();
-	await expect(page.getByRole('contentinfo')).toContainText('Alois Lamotte');
+	await expect(page.getByRole('contentinfo')).toContainText('Aloïs Lamotte');
 });
 
 test('home category tiles lead to the galleries', async ({ page }) => {
@@ -34,12 +34,12 @@ for (const { label, href, h1 } of NAV) {
 		await page.goto('/contact' === href ? '/home' : '/contact');
 
 		const nav = page.getByRole('navigation');
-		if (isMobile(page)) await nav.getByRole('button', { name: 'Open main menu' }).click();
+		if (isMobile(page)) await nav.getByRole('button', { name: 'Ouvrir le menu principal' }).click();
 		await nav.getByRole('link', { name: label, exact: true }).click();
 
 		await expect(page).toHaveURL(href);
 		await expect(page.getByRole('heading', { level: 1, name: h1 })).toBeVisible();
-		if (isMobile(page)) await nav.getByRole('button', { name: 'Open main menu' }).click();
+		if (isMobile(page)) await nav.getByRole('button', { name: 'Ouvrir le menu principal' }).click();
 		await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute('aria-current', 'page');
 	});
 }
@@ -47,7 +47,7 @@ for (const { label, href, h1 } of NAV) {
 test('mobile menu opens, focuses its first link and closes with Escape', async ({ page }) => {
 	test.skip(!isMobile(page), 'mobile only');
 	await page.goto('/contact');
-	const button = page.getByRole('button', { name: 'Open main menu' });
+	const button = page.getByRole('button', { name: 'Ouvrir le menu principal' });
 	await expect(button).toHaveAttribute('aria-expanded', 'false');
 
 	await button.click();
@@ -63,6 +63,7 @@ test('contact page exposes Instagram and e-mail', async ({ page }) => {
 	await expect(page).toHaveTitle('Contact - Aloïs Lamotte');
 	await expect(page.getByRole('main').getByRole('link', { name: /Instagram/ })).toHaveAttribute('href', 'https://www.instagram.com/mawgwar/');
 	await expect(page.getByRole('link', { name: /contact@alois-lamotte\.com/ })).toHaveAttribute('href', 'mailto:contact@alois-lamotte.com');
+	await expect(page.locator('a[href^="mailto:"][target]')).toHaveCount(0);
 });
 
 test('every sitemap URL responds 200', async ({ page, request }) => {
@@ -74,5 +75,27 @@ test('every sitemap URL responds 200', async ({ page, request }) => {
 	for (const path of paths.filter((p) => !MISSING_PAGES.includes(p))) {
 		const res = await request.get(path);
 		expect(res.status(), path).toBe(200);
+	}
+});
+
+test('footer Instagram link and burger button have a 44 px touch target', async ({ page }) => {
+	await page.goto('/contact');
+	const targets = [page.getByRole('contentinfo').getByRole('link', { name: /Instagram/ })];
+	if (isMobile(page)) targets.push(page.getByRole('button', { name: 'Ouvrir le menu principal' }));
+
+	for (const target of targets) {
+		await target.scrollIntoViewIfNeeded();
+		// Hit-test 21.5 px away from the centre on each side: the target extends beyond the visible box.
+		const hits = await target.evaluate((el) => {
+			const { x, y, width, height } = el.getBoundingClientRect();
+			const [cx, cy, d] = [x + width / 2, y + height / 2, 21.5];
+			return [
+				[cx - d, cy],
+				[cx + d, cy],
+				[cx, cy - d],
+				[cx, cy + d]
+			].map(([px, py]) => el.contains(document.elementFromPoint(px, py)));
+		});
+		expect(hits).toEqual([true, true, true, true]);
 	}
 });

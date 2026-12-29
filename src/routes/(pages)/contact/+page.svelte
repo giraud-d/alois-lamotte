@@ -31,13 +31,7 @@
 			</section>
 			<section class="mt-16 justify-self-center sm:mt-0">
 				<h2 class="pb-8 text-center text-xl font-semibold">Par mail :</h2>
-				<a
-					href="mailto:contact@alois-lamotte.com"
-					rel="noopener noreferrer"
-					target="_blank"
-					class="text-center text-xl text-gray-800 transition hover:opacity-75"
-					>contact@alois-lamotte.com <span class="sr-only">(s'ouvre dans un nouvel onglet)</span></a
-				>
+				<a href="mailto:contact@alois-lamotte.com" class="text-center text-xl text-gray-800 transition hover:opacity-75">contact@alois-lamotte.com</a>
 			</section>
 		</div>
 	</div>

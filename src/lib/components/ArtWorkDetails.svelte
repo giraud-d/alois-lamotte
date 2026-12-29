@@ -100,7 +100,7 @@
 <figure class="grid grid-cols-1 gap-4 md:grid-cols-10 md:gap-8">
 	<div class="md:col-span-6">
 		<div class="max-h-[84vh] w-full" style="aspect-ratio: {$containerRatio}">
-			<button class="h-full w-full cursor-pointer border-0 bg-transparent p-0" onclick={openModal}>
+			<button class="h-full w-full cursor-pointer border-0 bg-transparent p-0" onclick={openModal} aria-label="Afficher {artWork.title} en plein écran">
 				<img src={artWork.views[currentViewIndex]} alt={artWork.title} class="h-full w-full object-contain" bind:this={imgElement} onload={handleImageLoad} />
 			</button>
 		</div>

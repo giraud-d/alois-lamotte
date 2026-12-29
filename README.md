@@ -1,4 +1,4 @@
-# Alois Lamotte Website
+# Aloïs Lamotte Website
 
 ---
 

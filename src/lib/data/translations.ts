@@ -26,7 +26,8 @@ export const translations = {
 		illustrations: { fr: 'Illustrations', en: 'Illustrations' },
 		projects: { fr: 'Projets', en: 'Projects' },
 		about: { fr: 'À propos', en: 'About' },
-		contact: { fr: 'Contact', en: 'Contact' }
+		contact: { fr: 'Contact', en: 'Contact' },
+		openMenu: { fr: 'Ouvrir le menu principal', en: 'Open main menu' }
 	},
 	artWork: {
 		date: {

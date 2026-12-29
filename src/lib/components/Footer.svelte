@@ -8,10 +8,15 @@
 	<div class="container mx-auto space-y-8 px-4 pb-8 pt-6 sm:px-6 lg:px-8 lg:pt-0">
 		<div class="flex items-center justify-between">
 			<div class="text-white">
-				<p>Alois Lamotte</p>
+				<p>Aloïs Lamotte</p>
 			</div>
 			<div class="flex justify-end gap-6">
-				<a href="https://www.instagram.com/mawgwar/" rel="noopener noreferrer" target="_blank" class="text-white transition hover:opacity-75">
+				<a
+					href="https://www.instagram.com/mawgwar/"
+					rel="noopener noreferrer"
+					target="_blank"
+					class="relative text-white transition before:absolute before:-inset-2.5 hover:opacity-75"
+				>
 					<span class="sr-only">Instagram (s'ouvre dans un nouvel onglet)</span>
 					<svg class="size-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 						<path
