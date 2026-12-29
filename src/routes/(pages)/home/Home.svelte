@@ -32,9 +32,9 @@
 	</div>
 	<Wave color="#f3f4f6" />
 
-	<section class="container mx-auto mb-8 px-5 py-8">
+	<section class="container mx-auto mb-8 overflow-x-clip px-5 py-8">
 		<h2 class="pb-16 text-xl font-semibold">Venez découvrir toutes mes réalisations :</h2>
-		<div class="grid grid-flow-row-dense gap-16 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="grid grid-flow-row-dense grid-cols-1 gap-16 sm:grid-cols-2 lg:grid-cols-3">
 			<a href="/painting" class="square mx-auto" aria-label="Découvrir mes peintures">
 				<span aria-hidden="true"></span>
 				<span aria-hidden="true"></span>
@@ -72,7 +72,8 @@
 		position: relative;
 		display: flex;
 		aspect-ratio: 1 / 1;
-		width: 100%;
+		/* The rotating outlines reach 19% beyond the tile: at 100% they would cross the screen edge. */
+		width: 93%;
 		align-items: center;
 		justify-content: center;
 	}
