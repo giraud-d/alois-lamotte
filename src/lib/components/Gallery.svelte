@@ -1,11 +1,15 @@
 <script lang="ts">
 	import { t } from '$lib/data/translations';
 	import { onMount } from 'svelte';
+	import Seo from '$lib/components/Seo.svelte';
 
 	import { type ArtWorkByYear, ArtWorkType } from '$lib/models/ArtWork';
 
 	export let artWorkType: ArtWorkType;
 	export let artWorksByYear: ArtWorkByYear;
+
+	$: title = artWorkType === ArtWorkType.PAINTING ? $t('paintings.title') : $t('illustrations.title');
+	$: newestArtWork = artWorksByYear[Math.max(...Object.keys(artWorksByYear).map(Number))][0];
 
 	let isAppleWebKitBrowser = false;
 
@@ -17,19 +21,15 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{artWorkType === ArtWorkType.PAINTING ? $t('paintings.title') : $t('illustrations.title')} - Aloïs Lamotte</title>
-	<meta
-		name="description"
-		content="Gallerie représentation toutes les {artWorkType === ArtWorkType.PAINTING
-			? $t('paintings.title')
-			: $t('illustrations.title')} de l'artiste Aloïs Lamotte"
-	/>
-</svelte:head>
+<Seo
+	title="{title} - Aloïs Lamotte"
+	description="Galerie présentant toutes les {title.toLowerCase()} de l'artiste Aloïs Lamotte"
+	image={newestArtWork.preview}
+/>
 
 <main class:fallback={isAppleWebKitBrowser} class="container mx-auto">
 	<h1 class="pb-16 pt-2 text-center text-5xl font-medium">
-		{artWorkType === ArtWorkType.PAINTING ? $t('paintings.title') : $t('illustrations.title')}
+		{title}
 	</h1>
 
 	{#each Object.keys(artWorksByYear).sort((a, b) => Number(b) - Number(a)) as year}

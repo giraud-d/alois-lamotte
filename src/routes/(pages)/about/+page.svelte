@@ -1,12 +1,14 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import Main from '$lib/components/Main.svelte';
 	import { PUBLIC_STATIC_ASSET_BASE_URL } from '$env/static/public';
 </script>
 
-<svelte:head>
-	<title>A propos - Aloïs Lamotte</title>
-	<meta name="description" content="Page dédié à la description de l'artiste Aloïs Lamotte" />
-</svelte:head>
+<Seo
+	title="A propos - Aloïs Lamotte"
+	description="Page dédiée à la description de l'artiste Aloïs Lamotte"
+	image={`${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/perception_preview.jpg`}
+/>
 
 <Main>
 	<div class="flex flex-col items-center gap-4 p-4 sm:flex-row md:gap-x-8 md:p-8 lg:items-start">

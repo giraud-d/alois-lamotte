@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { type ArtWork, ArtWorkStatus } from '$lib/models/ArtWork';
-	import { page } from '$app/stores';
 	import { writable } from 'svelte/store';
 	import { onMount } from 'svelte';
 	import { t } from '$lib/data/translations';
@@ -19,7 +18,6 @@
 		nextPage: () => void;
 	} = $props();
 
-	let currentPath: string = $derived($page.url.pathname);
 	let canContact: boolean = $derived(showContact && (artWork.status === ArtWorkStatus.TO_SELL || !!artWork.printAvailable));
 	let currentViewIndex = $state(0);
 	let containerRatio = writable('1/1');
@@ -96,13 +94,6 @@
 		}
 	});
 </script>
-
-<svelte:head>
-	{#if currentPath !== '/home' && currentPath !== '/'}
-		<title>{artWork.title} - Aloïs Lamotte</title>
-		<meta name="description" content="L'oeuvre {artWork.title} a été réalisée par l'artiste Aloïs Lamotte en {artWork.year}. {artWork.description}" />
-	{/if}
-</svelte:head>
 
 <svelte:window on:keydown={handleKeyDown} ontouchstart={handleTouchStart} ontouchend={handleTouchEnd} />
 

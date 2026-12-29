@@ -1,11 +1,13 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { PUBLIC_STATIC_ASSET_BASE_URL } from '$env/static/public';
 </script>
 
-<svelte:head>
-	<title>Projets - Aloïs Lamotte</title>
-	<meta name="description" content="Page recensent divers projets de l'artiste Aloïs Lamotte" />
-</svelte:head>
+<Seo
+	title="Projets - Aloïs Lamotte"
+	description="Page recensant divers projets de l'artiste Aloïs Lamotte"
+	image={`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/scenographie-muse-prehistoire-hyphosphere.jpg`}
+/>
 
 <main>
 	<section class="container mx-auto px-5 pt-2">

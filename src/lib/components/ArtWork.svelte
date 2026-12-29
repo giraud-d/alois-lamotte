@@ -2,6 +2,7 @@
 	import { page } from '$app/stores';
 	import type { ArtWork, ArtWorkType } from '$lib/models/ArtWork';
 	import ArtWorkDetails from '$lib/components/ArtWorkDetails.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 	import { t } from '$lib/data/translations';
 
 	export let artWorkType: ArtWorkType;
@@ -24,6 +25,16 @@
 		}
 	}
 </script>
+
+{#if artWork}
+	<!-- The 500 px preview: some main images weigh several MB, more than social networks accept. -->
+	<Seo
+		title="{artWork.title} - Aloïs Lamotte"
+		description={`L'œuvre ${artWork.title} a été réalisée par l'artiste Aloïs Lamotte en ${artWork.year}. ${artWork.description}`.trim()}
+		image={artWork.views[0].replace('_main.', '_preview.')}
+		type="article"
+	/>
+{/if}
 
 <div class="flex min-h-screen flex-col">
 	<header class="bg-gray-100 px-8 py-4">

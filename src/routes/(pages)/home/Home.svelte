@@ -1,13 +1,11 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import ArtWorkDetails from '$lib/components/ArtWorkDetails.svelte';
 	import { paintings } from '$lib/data/paintings';
 	import Wave from '$lib/components/Wave.svelte';
 </script>
 
-<svelte:head>
-	<title>Aloïs Lamotte</title>
-	<meta name="description" content="Site vitrine de l'artiste Aloïs Lamotte" />
-</svelte:head>
+<Seo title="Aloïs Lamotte" description="Site vitrine de l'artiste Aloïs Lamotte" />
 
 <main>
 	<section class="container mx-auto px-5 pt-2">
@@ -70,10 +68,10 @@
 	.square {
 		max-width: 20rem;
 		position: relative;
-		/* Keep the tile square when its text plus padding is taller than its width. */
-		min-height: 0;
 		display: flex;
 		aspect-ratio: 1 / 1;
+		/* Keep the tile square when its text plus padding is taller than its width. */
+		min-height: 0;
 		/* The rotating outlines reach 19% beyond the tile: at 100% they would cross the screen edge. */
 		width: 93%;
 		align-items: center;

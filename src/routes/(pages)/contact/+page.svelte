@@ -1,11 +1,9 @@
 <script>
+	import Seo from '$lib/components/Seo.svelte';
 	import Main from '$lib/components/Main.svelte';
 </script>
 
-<svelte:head>
-	<title>Contact - Aloïs Lamotte</title>
-	<meta name="description" content="Page de contcat du site vitrine de l'artiste Aloïs Lamotte" />
-</svelte:head>
+<Seo title="Contact - Aloïs Lamotte" description="Page de contact du site vitrine de l'artiste Aloïs Lamotte" />
 
 <Main>
 	<div class="container pb-24 pt-4 sm:pb-12 sm:pt-2">
