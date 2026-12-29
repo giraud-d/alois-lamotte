@@ -70,6 +70,8 @@
 	.square {
 		max-width: 20rem;
 		position: relative;
+		/* Keep the tile square when its text plus padding is taller than its width. */
+		min-height: 0;
 		display: flex;
 		aspect-ratio: 1 / 1;
 		/* The rotating outlines reach 19% beyond the tile: at 100% they would cross the screen edge. */
