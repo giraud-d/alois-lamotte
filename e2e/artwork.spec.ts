@@ -74,6 +74,36 @@ test('fullscreen viewer opens on click and closes with Escape or the close butto
 	await expect(dialog).toBeHidden();
 });
 
+test('contact call to action shows only on artworks for sale or available as print', async ({ page }) => {
+	for (const link of await artworkLinks(page, 'illustration')) {
+		await page.goto(link);
+		const figure = page.getByRole('figure');
+		await expect(figure.getByRole('heading', { level: 1 })).toBeVisible();
+		const available = (await figure.getByText(/^(À vendre|Print disponible)$/).count()) > 0;
+		await expect(figure.getByRole('link', { name: 'Contactez-moi' }), link).toHaveCount(available ? 1 : 0);
+	}
+});
+
+test('featured artwork on the home page has no contact call to action', async ({ page }) => {
+	await page.goto('/home');
+	await expect(page.getByRole('figure')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Contactez-moi' })).toHaveCount(0);
+});
+
+test('contact call to action leads to the contact page, by click or keyboard', async ({ page }) => {
+	const cta = page.getByRole('link', { name: 'Contactez-moi' });
+
+	await page.goto('/painting/celeste-II');
+	await cta.click();
+	await expect(page).toHaveURL('/contact');
+
+	await page.goto('/painting/celeste-II');
+	await cta.focus();
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL('/contact');
+	await expect(page.locator('body')).not.toHaveClass(/modal-open/);
+});
+
 test('unknown artwork shows the not-found message', async ({ page }) => {
 	await page.goto('/illustration/does-not-exist');
 	await expect(page.getByText('Œuvre non trouvée')).toBeVisible();

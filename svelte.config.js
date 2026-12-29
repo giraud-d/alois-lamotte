@@ -8,8 +8,15 @@ const config = {
 	preprocess: vitePreprocess(),
 
 	kit: {
-		adapter: adapter()
-		// ... existing code ...
+		adapter: adapter(),
+		prerender: {
+			// Artwork images are gitignored, so a fresh clone (the Cloudflare test build) does not have them.
+			// Any other broken link still fails the build.
+			handleHttpError: ({ status, path, message }) => {
+				if (status === 404 && /^\/assets\/(paintings|illustrations|projects)\//.test(path)) return;
+				throw new Error(message);
+			}
+		}
 	}
 };
 

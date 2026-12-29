@@ -27,7 +27,7 @@
 	<div class="bg-gray-100">
 		<section class="container mx-auto px-5 py-8">
 			<h2 class="pb-8 text-xl font-semibold">À la une</h2>
-			<ArtWorkDetails artWork={paintings[0]} previousPage={() => undefined} nextPage={() => undefined} />
+			<ArtWorkDetails artWork={paintings[0]} showContact={false} previousPage={() => undefined} nextPage={() => undefined} />
 		</section>
 	</div>
 	<Wave color="#f3f4f6" />
