@@ -21,6 +21,9 @@ for (const { name, path } of PAGES) {
 	test(`visual: ${name}`, async ({ page }) => {
 		await page.goto(path);
 		await page.evaluate(() => document.fonts.ready);
+		// A full-page screenshot does not scroll, so lazy images would stay empty.
+		await page.evaluate(() => document.querySelectorAll('img').forEach((img) => (img.loading = 'eager')));
+		await page.waitForFunction(() => [...document.images].every((img) => img.complete));
 		await freezeAnimations(page);
 		await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true });
 	});

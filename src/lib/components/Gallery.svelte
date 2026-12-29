@@ -2,14 +2,29 @@
 	import { t } from '$lib/data/translations';
 	import { onMount } from 'svelte';
 	import Seo from '$lib/components/Seo.svelte';
+	import { imageRatio, responsiveImage } from '$lib/responsiveImage';
 
-	import { type ArtWorkByYear, ArtWorkType } from '$lib/models/ArtWork';
+	import { type ArtWork, type ArtWorkByYear, ArtWorkType } from '$lib/models/ArtWork';
 
 	export let artWorkType: ArtWorkType;
 	export let artWorksByYear: ArtWorkByYear;
 
 	$: title = artWorkType === ArtWorkType.PAINTING ? $t('paintings.title') : $t('illustrations.title');
 	$: newestArtWork = artWorksByYear[Math.max(...Object.keys(artWorksByYear).map(Number))][0];
+
+	function boxRatio({ dimensions }: ArtWork): number {
+		return dimensions ? Math.max(0.75, Math.min(2, dimensions.width / dimensions.height)) : 1;
+	}
+
+	/**
+	 * The image is fitted inside the card: one narrower than its box does not fill the card width.
+	 * On phones a card is 92vw wide; asking for 72vw gets the 800 px version, sharp enough and half the weight of the 1200 px one.
+	 */
+	function cardSizes(artWork: ArtWork): string {
+		const share = Math.min(1, imageRatio(artWork.views[0]) / boxRatio(artWork));
+		const size = (value: number, unit: string) => `${(value * share).toFixed(1)}${unit}`;
+		return `(min-width: 1536px) ${size(352, 'px')}, (min-width: 1280px) ${size(395, 'px')}, (min-width: 768px) ${size(46, 'vw')}, ${size(72, 'vw')}`;
+	}
 
 	let isAppleWebKitBrowser = false;
 
@@ -32,12 +47,12 @@
 		{title}
 	</h1>
 
-	{#each Object.keys(artWorksByYear).sort((a, b) => Number(b) - Number(a)) as year}
+	{#each Object.keys(artWorksByYear).sort((a, b) => Number(b) - Number(a)) as year, yearIndex}
 		<div class="mb-16">
 			<div class="mx-auto max-w-[1800px] px-4">
 				<h2 class="m-8 text-2xl font-semibold">{year}</h2>
 				<div class="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-					{#each artWorksByYear[Number(year)] as artWork}
+					{#each artWorksByYear[Number(year)] as artWork, i}
 						<div class="flex w-full items-center justify-center">
 							<a
 								href="/{artWorkType}/{artWork.link}"
@@ -46,12 +61,7 @@
 								tabindex="0"
 								aria-label="Voir les détails de l'œuvre {artWork.title}"
 							>
-								<div
-									class="svgBlob"
-									style="aspect-ratio: {artWork.dimensions && artWork.dimensions.width && artWork.dimensions.height
-										? Math.max(0.75, Math.min(2, artWork.dimensions.width / artWork.dimensions.height))
-										: 1}/1;"
-								>
+								<div class="svgBlob" style="aspect-ratio: {boxRatio(artWork)}/1;">
 									<svg viewBox="0 0 500 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 										<defs>
 											<linearGradient id="blobGradient-{year}-{artWork.title}">
@@ -88,7 +98,13 @@
 											fill="url('#blobGradient-{year}-{artWork.title}')"
 										></rect>
 									</svg>
-									<img src={artWork.preview} alt={artWork.title} class="h-full w-full object-contain" />
+									<img
+										loading={yearIndex === 0 && i < 3 ? 'eager' : 'lazy'}
+										sizes={cardSizes(artWork)}
+										{...responsiveImage(artWork.views[0])}
+										alt={artWork.title}
+										class="h-full w-full object-contain"
+									/>
 								</div>
 							</a>
 						</div>

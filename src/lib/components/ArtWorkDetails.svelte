@@ -1,19 +1,20 @@
 <script lang="ts">
 	import { type ArtWork, ArtWorkStatus } from '$lib/models/ArtWork';
-	import { writable } from 'svelte/store';
-	import { onMount } from 'svelte';
 	import ArtWorkViewer from '$lib/components/ArtWorkViewer.svelte';
-	import { sizedView } from '$lib/imageSizes';
+	import { imageRatio, responsiveImage, squareSizes } from '$lib/responsiveImage';
 	import { t } from '$lib/data/translations';
 
 	let {
 		artWork,
 		showContact = true,
+		lazy = false,
 		previousPage,
 		nextPage
 	}: {
 		artWork: ArtWork;
 		showContact?: boolean;
+		/** Set it when the artwork sits below the fold. */
+		lazy?: boolean;
 		previousPage: () => void;
 		nextPage: () => void;
 	} = $props();
@@ -21,9 +22,12 @@
 	let canContact: boolean = $derived(showContact && (artWork.status === ArtWorkStatus.TO_SELL || !!artWork.printAvailable));
 	let isViewerOpen = $state(false);
 	let currentViewIndex = $state(0);
+	const currentView = $derived(artWork.views[currentViewIndex]);
+	const ratio = $derived(imageRatio(currentView));
+	// Width of the image when the 84vh height limit applies.
+	const maxHeightWidth = $derived(`${(84 * Math.min(ratio, 2)).toFixed(1)}vh`);
+	const boxRatio = $derived(Math.min(Math.max(ratio, 0.5), 2));
 	let viewerTrigger: HTMLButtonElement;
-	let containerRatio = writable('1/1');
-	let imgElement: HTMLImageElement;
 	let touchStartX = 0;
 
 	function closeViewer() {
@@ -75,19 +79,6 @@
 			previousPage();
 		}
 	}
-
-	function handleImageLoad(e: Event) {
-		const img = e.target as HTMLImageElement;
-		const ratio = img.naturalWidth / img.naturalHeight;
-		const limitedRatio = Math.min(Math.max(ratio, 0.5), 2);
-		containerRatio.set(`${limitedRatio}/1`);
-	}
-
-	onMount(() => {
-		if (imgElement?.complete) {
-			handleImageLoad({ target: imgElement } as unknown as Event);
-		}
-	});
 </script>
 
 <svelte:window on:keydown={handleKeyDown} ontouchstart={handleTouchStart} ontouchend={handleTouchEnd} />
@@ -95,7 +86,7 @@
 <figure class="grid grid-cols-1 gap-4 md:grid-cols-10 md:gap-8">
 	<div class="md:col-span-6">
 		<!-- At most 84vh high, limited through the width so the box, and the icon in its corner, hug the image. -->
-		<div class="mx-auto w-full" style="aspect-ratio: {$containerRatio}; max-width: calc(84vh * {$containerRatio})">
+		<div class="mx-auto w-full" style="aspect-ratio: {boxRatio}; max-width: calc(84vh * {boxRatio})">
 			<button
 				bind:this={viewerTrigger}
 				class="relative h-full w-full cursor-zoom-in border-0 bg-transparent p-0"
@@ -104,11 +95,12 @@
 				aria-label="Afficher {artWork.title} en plein écran"
 			>
 				<img
-					src={sizedView(artWork.views[currentViewIndex], 'web')}
+					loading={lazy ? 'lazy' : 'eager'}
+					fetchpriority={lazy ? 'auto' : 'high'}
+					sizes="(min-width: 768px) min({maxHeightWidth}, 55vw, 870px), min({maxHeightWidth}, 90vw)"
+					{...responsiveImage(currentView)}
 					alt={artWork.title}
 					class="h-full w-full object-contain"
-					bind:this={imgElement}
-					onload={handleImageLoad}
 				/>
 				<span class="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white" aria-hidden="true">
 					<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -160,7 +152,13 @@
 			<div class="flex gap-2 overflow-x-auto pb-4 pt-4 md:gap-4">
 				{#each artWork.views as view, i}
 					<button class="relative h-16 w-16 flex-shrink-0 first:ml-1 md:h-24 md:w-24" onclick={() => (currentViewIndex = i)} aria-label="Vue {i + 1}">
-						<img src={sizedView(view, 'thumb')} alt="" class="h-full w-full rounded-md object-cover {currentViewIndex === i ? 'ring-2 ring-black' : ''}" />
+						<img
+							loading="lazy"
+							sizes="(min-width: 768px) {squareSizes(view, 96)}, {squareSizes(view, 64)}"
+							{...responsiveImage(view)}
+							alt=""
+							class="h-full w-full rounded-md object-cover {currentViewIndex === i ? 'ring-2 ring-black' : ''}"
+						/>
 					</button>
 				{/each}
 			</div>

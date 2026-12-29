@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
 	import Main from '$lib/components/Main.svelte';
+	import { responsiveImage } from '$lib/responsiveImage';
 	import { PUBLIC_STATIC_ASSET_BASE_URL } from '$env/static/public';
 </script>
 
@@ -12,9 +13,10 @@
 
 <Main>
 	<div class="flex flex-col items-center gap-4 p-4 sm:flex-row md:gap-x-8 md:p-8 lg:items-start">
-		<figure class="basis-full sm:basis-1/2 lg:basis-2/5 2xl:basis-1/3">
+		<figure class="w-full basis-full sm:basis-1/2 lg:basis-2/5 2xl:basis-1/3">
 			<img
-				src={`${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/perception_main.jpg`}
+				sizes="(min-width: 1536px) 480px, (min-width: 1024px) 37vw, (min-width: 640px) 48vw, 92vw"
+				{...responsiveImage(`${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/perception_main.jpg`)}
 				alt="Auto portrait d'Aloïs Lamotte"
 				class="h-auto w-full rounded-2xl object-cover"
 			/>

@@ -3,16 +3,21 @@
 	import Header from '$lib/components/Header.svelte';
 	import '../app.css';
 	import Footer from '$lib/components/Footer.svelte';
+	import { imageRatio, responsiveImage } from '$lib/responsiveImage';
 	import { PUBLIC_STATIC_ASSET_BASE_URL } from '$env/static/public';
+
+	const intro = `${PUBLIC_STATIC_ASSET_BASE_URL}/illustrations/perspective-pour-ecole-architecture_main.jpg`;
 </script>
 
 <!-- Intro fullscreen -->
-<main
-	class="min-h-screen-ios relative min-h-screen bg-cover bg-center bg-no-repeat"
-	style="background-image: url('{PUBLIC_STATIC_ASSET_BASE_URL}/illustrations/perspective-pour-ecole-architecture_main.jpg');"
-	role="img"
-	aria-label="Peinture d'une perspective pour une école d'architecture"
->
+<main class="min-h-screen-ios relative min-h-screen">
+	<img
+		fetchpriority="high"
+		sizes="max(100vw, {(100 * imageRatio(intro)).toFixed(1)}vh)"
+		{...responsiveImage(intro)}
+		alt="Peinture d'une perspective pour une école d'architecture"
+		class="absolute inset-0 h-full w-full object-cover"
+	/>
 	<div class="h-24"></div>
 	<div class="absolute bottom-10 flex w-full animate-bounce justify-center">
 		<svg

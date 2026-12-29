@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
+	import { responsiveImage } from '$lib/responsiveImage';
 	import { PUBLIC_STATIC_ASSET_BASE_URL } from '$env/static/public';
 </script>
 
@@ -21,7 +22,9 @@
 				<div class="mb-4 flex flex-col items-center gap-2 p-2 sm:flex-row md:gap-x-4 md:p-4">
 					<figure class="xs:max-h-2 basis-full sm:max-h-none sm:basis-1/3 md:basis-2/5 xl:basis-1/2">
 						<img
-							src={`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/scenographie-muse-prehistoire-affiche-journee-de-l-architecture.jpg`}
+							loading="lazy"
+							sizes="(min-width: 1536px) 330px, (min-width: 1280px) 22vw, (min-width: 768px) 36vw, (min-width: 640px) 30vw, 85vw"
+							{...responsiveImage(`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/scenographie-muse-prehistoire-affiche-journee-de-l-architecture.jpg`)}
 							alt="Affiche de la journée de l'architecture pour le projet de scénographie du musée de la préhistoire"
 							class="rounded-xl"
 						/>
@@ -64,7 +67,9 @@
 				</p>
 				<figure class="mt-10">
 					<img
-						src={`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/scenographie-muse-prehistoire-hyphosphere.jpg`}
+						loading="lazy"
+						sizes="(min-width: 1536px) 700px, (min-width: 1280px) 45vw, 90vw"
+						{...responsiveImage(`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/scenographie-muse-prehistoire-hyphosphere.jpg`)}
 						alt="Vue intérieure de l'Hypnosphère, une structure immersive en bois."
 						class="max-h-96 w-full rounded-2xl object-cover"
 					/>
@@ -193,7 +198,7 @@
 				<h2 class="mb-3 text-xl font-semibold">BD Immortel :</h2>
 				<div class="mb-8 flex flex-col items-center gap-2 p-2 sm:flex-row md:gap-x-4 md:p-4">
 					<figure class="xs:max-h-2 basis-full sm:max-h-none sm:basis-1/3 md:basis-2/5 xl:basis-1/2">
-						<img src={`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/bd-immortel-couverture.jpg`} alt="couverture bd immortel" class="rounded-xl" />
+						<img loading="lazy" sizes="(min-width: 1536px) 330px, (min-width: 1280px) 22vw, (min-width: 768px) 36vw, (min-width: 640px) 30vw, 85vw" {...responsiveImage(`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/bd-immortel-couverture.jpg`)} alt="couverture bd immortel" class="rounded-xl" />
 					</figure>
 					<p class="basis-full pl-4 sm:basis-2/3 md:basis-3/5 xl:basis-1/2">
 						Trigger Warning Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text
@@ -216,7 +221,7 @@
 				<p class="mt-10 text-center">Voici la première page de la BD</p>
 				<figure class="mt-6 flex w-full justify-center">
 					<img
-						src={`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/bd-immortel-page-01.jpg`}
+						loading="lazy" sizes="(min-width: 1536px) 330px, (min-width: 1280px) 22vw, (min-width: 768px) 36vw, (min-width: 640px) 30vw, 85vw" {...responsiveImage(`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/bd-immortel-page-01.jpg`)}
 						alt="couverture bd immortel"
 						class="mx-auto rounded-xl border border-black"
 					/>
@@ -230,7 +235,13 @@
 				<h2 class="mb-3 text-xl font-semibold">Couverture "Le hussard noir"</h2>
 				<div class="mb-8 flex flex-col items-center gap-2 p-2 sm:flex-row md:gap-x-4 md:p-4">
 					<figure class="xs:max-h-2 basis-full sm:max-h-none sm:basis-1/3 md:basis-2/5 xl:basis-1/2">
-						<img src={`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/le-hussard-noir-couverture.jpg`} alt="couverture le hussard noir" class="rounded-xl" />
+						<img
+							loading="lazy"
+							sizes="(min-width: 1536px) 330px, (min-width: 1280px) 22vw, (min-width: 768px) 36vw, (min-width: 640px) 30vw, 85vw"
+							{...responsiveImage(`${PUBLIC_STATIC_ASSET_BASE_URL}/projects/le-hussard-noir-couverture.jpg`)}
+							alt="couverture le hussard noir"
+							class="rounded-xl"
+						/>
 					</figure>
 					<p class="basis-full pl-4 sm:basis-2/3 md:basis-3/5 xl:basis-1/2">
 						À la suite de ma participation du concours d’illustration d’un extrait du livre de Monsieur Le Prof “Point final”, une collaboration s’est engagée

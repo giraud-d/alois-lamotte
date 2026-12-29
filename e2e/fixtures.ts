@@ -11,6 +11,11 @@ const BENIGN_ERRORS = [/^Transition was aborted because of invalid state/];
 
 export const test = base.extend<{ consoleErrors: string[] }>({
 	page: async ({ page }, use) => {
+		// Third-party embeds (/project) log their own console errors and must not decide whether the build passes.
+		await page.route(
+			(url) => url.hostname !== 'localhost',
+			(route) => route.fulfill({ status: 200, body: '' })
+		);
 		await page.route(/\.(jpe?g|png|webp)(\?.*)?$/i, (route) => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: PLACEHOLDER_SVG }));
 		// SvelteKit hydrates after `load`: clicks and key presses sent before that are silently lost.
 		// Waiting for network idle lets the client bundle start, so every goto lands on an interactive page.

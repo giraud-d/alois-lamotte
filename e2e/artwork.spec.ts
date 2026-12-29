@@ -113,7 +113,7 @@ test('arrow keys loop through the views inside the viewer', async ({ page }) => 
 test('originals are requested only when the viewer opens, one view at a time', async ({ page }) => {
 	const originals: string[] = [];
 	page.on('request', (request) => {
-		if (/_(main|detail-\d+)\.jpg$/.test(request.url()) && !/\/(web|thumb)\//.test(request.url())) originals.push(request.url());
+		if (/_(main|detail-\d+)\.jpg$/.test(request.url())) originals.push(request.url());
 	});
 	await page.goto('/painting/celeste-II');
 	expect(originals).toEqual([]);
@@ -125,9 +125,6 @@ test('originals are requested only when the viewer opens, one view at a time', a
 
 test.describe('zoom', () => {
 	test.beforeEach(async ({ page }) => {
-		// The shared placeholder is smaller than the screen, so there would be nothing to zoom into.
-		const large = '<svg xmlns="http://www.w3.org/2000/svg" width="6000" height="4000"><rect width="6000" height="4000" fill="#9ca3af"/></svg>';
-		await page.route(/\.jpg$/, (route) => route.fulfill({ contentType: 'image/svg+xml', body: large }));
 		await page.goto('/painting/celeste-II');
 		await mainImage(page).click();
 		await expect(page.getByRole('button', { name: 'Zoomer', exact: true })).toBeVisible();
@@ -146,7 +143,8 @@ test.describe('zoom', () => {
 
 		for (let i = 0; i < 12; i++) await page.keyboard.press('+');
 		// Real pixels: the image is displayed at its natural width, no more.
-		await expect.poll(async () => Math.round((await imageBox(page)).width)).toBe(6000);
+		const naturalWidth = Number(await page.getByRole('dialog').getByRole('img').getAttribute('width'));
+		await expect.poll(async () => Math.round((await imageBox(page)).width)).toBe(naturalWidth);
 		await page.keyboard.press('0');
 		await expect.poll(() => zoomLevel(page)).toBe(100);
 	});
@@ -174,6 +172,9 @@ test.describe('zoom', () => {
 
 	test('the wheel zooms towards the pointer', async ({ page, isMobile }) => {
 		test.skip(isMobile, 'no wheel on touch devices');
+		// A landscape view: a narrow one is centred again when it does not fill the window.
+		await page.keyboard.press('ArrowRight');
+		await expect(page.getByRole('dialog').getByRole('status')).toContainText('Vue 2');
 		const before = await imageBox(page);
 		const point = { x: before.x + before.width / 4, y: before.y + before.height / 2 };
 		await page.mouse.move(point.x, point.y);

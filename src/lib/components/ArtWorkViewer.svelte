@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { sizedView } from '$lib/imageSizes';
+	import { imageSize, responsiveImage, squareSizes } from '$lib/responsiveImage';
 
 	let {
 		title,
@@ -14,7 +14,6 @@
 		onclose: () => void;
 	} = $props();
 
-	const WEB_LONG_EDGE = 1600;
 	const STEP = 1.5;
 	const CLICK_ZOOM = 3;
 	const PAN_STEP = 80;
@@ -28,7 +27,7 @@
 	let stageWidth = $state(0);
 	let stageHeight = $state(0);
 
-	let webSize = $state<Size | null>(null);
+	/** Set once the original is loaded. */
 	let hdSize = $state<Size | null>(null);
 
 	// Requested zoom and offset; the displayed values below are clamped to the image and the window.
@@ -37,13 +36,11 @@
 	let wantedY = $state(0);
 	let animated = $state(true);
 
-	const natural = $derived(hdSize ?? webSize);
+	const natural = $derived(imageSize(views[currentViewIndex]) ?? hdSize);
 	const fitted = $derived.by(() => {
 		if (!natural) return { width: 0, height: 0 };
-		const contain = Math.min(stageWidth / natural.width, stageHeight / natural.height);
-		// Never enlarge past real pixels, except while a 1600 px version stands in for a larger original.
-		const isStandIn = !hdSize && Math.max(natural.width, natural.height) >= WEB_LONG_EDGE;
-		const ratio = isStandIn ? contain : Math.min(contain, 1);
+		// Never enlarge past real pixels.
+		const ratio = Math.min(stageWidth / natural.width, stageHeight / natural.height, 1);
 		return { width: natural.width * ratio, height: natural.height * ratio };
 	});
 	const maxScale = $derived(natural && fitted.width ? Math.max(1, natural.width / fitted.width) : 1);
@@ -78,7 +75,6 @@
 	function showView(index: number) {
 		const next = (index + views.length) % views.length;
 		if (next === currentViewIndex) return;
-		webSize = null;
 		hdSize = null;
 		wantedScale = 1;
 		wantedX = 0;
@@ -213,13 +209,16 @@
 					class="relative flex-shrink-0 {animated ? 'transition-transform duration-300 motion-reduce:transition-none' : ''}"
 					style="width: {fitted.width}px; height: {fitted.height}px; transform: translate({x}px, {y}px) scale({scale})"
 				>
-					<img
-						src={sizedView(views[currentViewIndex], 'web')}
-						alt={title}
-						draggable="false"
-						class="absolute inset-0 h-full w-full"
-						onload={(e) => (webSize = naturalSize(e))}
-					/>
+					<!-- Shown while the original loads. -->
+					{#if fitted.width}
+						<img
+							sizes="{Math.round(fitted.width)}px"
+							{...responsiveImage(views[currentViewIndex])}
+							alt={title}
+							draggable="false"
+							class="absolute inset-0 h-full w-full"
+						/>
+					{/if}
 					<!-- The original is only requested here, once the viewer is open. -->
 					<img
 						src={views[currentViewIndex]}
@@ -245,7 +244,7 @@
 							aria-label="Vue {i + 1}"
 							aria-current={currentViewIndex === i}
 						>
-							<img src={sizedView(view, 'thumb')} alt="" class="h-full w-full rounded object-cover" />
+							<img sizes={squareSizes(view, 44)} {...responsiveImage(view)} alt="" class="h-full w-full rounded object-cover" />
 						</button>
 					{/each}
 				</div>

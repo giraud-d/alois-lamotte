@@ -7,11 +7,6 @@ for (const width of [375, 1024]) {
 		test(`no horizontal scroll on ${path} at ${width}px`, async ({ page }) => {
 			test.skip(isMobile(page), 'sets its own viewport');
 			await page.setViewportSize({ width, height: 800 });
-			// Third-party embeds (/project) log their own console errors and must not decide whether the build passes.
-			await page.route(
-				(url) => url.hostname !== 'localhost',
-				(route) => route.fulfill({ status: 200, body: '' })
-			);
 			const response = await page.goto(path);
 			expect(response?.status()).toBe(200);
 

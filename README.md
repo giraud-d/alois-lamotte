@@ -42,15 +42,20 @@ pnpm test:e2e:update                    # accept intended visual changes (screen
 The HTML report is written to `playwright-report/` (`pnpm exec playwright show-report`).
 Screenshot tests are skipped with `--headed`: a visible window renders differently from the headless baselines.
 
-### Generate optimized images
+### Add or update images
 
-> You can use `install.sh` to install tools
-
-Run the image optimization script if you add or update image assets:
+Originals live in `images/paintings`, `images/illustrations` and `images/projects` (JPEG, named `<slug>_main.jpg`, `<slug>_detail-N.jpg`). After adding or replacing one:
 
 ```bash
-sh ./static/assets/optimize-jpg-for-web.sh
+pnpm wrangler login   # once per machine
+pnpm images           # generate the missing sizes, then upload them to Cloudflare R2
 ```
+
+Then commit the original together with `src/lib/data/image-sizes.json`, which the script updates.
+
+- Requires `jpegoptim` (`sudo apt install jpegoptim`).
+- `pnpm images generate` only generates (enough to work locally), `pnpm images upload --dry-run` lists what would be sent.
+- Files are cached for 30 days: a photo replaced under the same name can take that long to reach returning visitors.
 
 ---
 
@@ -59,13 +64,9 @@ sh ./static/assets/optimize-jpg-for-web.sh
 Every push on `main` is deployed automatically to Cloudflare Pages:
 [Production environment](https://alois-lamotte.pages.dev/)
 
-### Upload assets to Cloudflare R2
+### Images on Cloudflare R2
 
-Before deploying, make sure to upload all image assets, otherwise the pages show broken images:
-
-- Drag and drop the full contents of the `painting` and `illustration` directories, including their `web` and `thumb` subfolders, into the **R2 bucket** on Cloudflare for assets.
-
-This ensures all static images are correctly served in production.
+Images are not deployed by git: run `pnpm images` before pushing. `build:ci` first runs `pnpm images check`, so a missing image fails the build instead of breaking production.
 
 ### Configuration on Cloudflare Worker
 
@@ -82,14 +83,10 @@ Commentaires du build:Activé
 
 # TODOs
 
-## Must have
-
-- Apply TTL on assets
-
 ## Should have
 
 - ...
 
 ## Nice to have
 
-- Use better image optimization with [Svelte tools](https://svelte.dev/docs/kit/images)
+- ...
