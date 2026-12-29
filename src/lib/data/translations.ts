@@ -41,6 +41,7 @@ export const translations = {
 			close: { fr: 'Fermer', en: 'Close' },
 			back: { fr: 'Retour', en: 'Back' }
 		},
+		contact: { fr: 'Contactez-moi', en: 'Contact me' },
 		notFound: { fr: 'Œuvre non trouvée', en: 'Art work not found' }
 	},
 	paintings: {

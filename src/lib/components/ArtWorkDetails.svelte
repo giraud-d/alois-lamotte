@@ -3,20 +3,24 @@
 	import { page } from '$app/stores';
 	import { writable } from 'svelte/store';
 	import { onMount } from 'svelte';
+	import { t } from '$lib/data/translations';
 
 	let {
 		artWork,
 		isModalOpen = false,
+		showContact = true,
 		previousPage,
 		nextPage
 	}: {
 		artWork: ArtWork;
 		isModalOpen?: boolean;
+		showContact?: boolean;
 		previousPage: () => void;
 		nextPage: () => void;
 	} = $props();
 
 	let currentPath: string = $derived($page.url.pathname);
+	let canContact: boolean = $derived(showContact && (artWork.status === ArtWorkStatus.TO_SELL || !!artWork.printAvailable));
 	let currentViewIndex = $state(0);
 	let containerRatio = writable('1/1');
 	let imgElement: HTMLImageElement;
@@ -33,6 +37,9 @@
 	}
 
 	function handleKeyDown(e: KeyboardEvent) {
+		// Enter on a focused link must follow the link, not open the fullscreen viewer.
+		if (e.key === 'Enter' && e.target instanceof Element && e.target.closest('a')) return;
+
 		if (e.key === 'ArrowLeft') {
 			handleToLeft();
 		} else if (e.key === 'ArrowRight') {
@@ -115,7 +122,7 @@
 			<p class="mb-2 text-gray-600">{artWork.dimensions.height} × {artWork.dimensions.width} cm</p>
 		{/if}
 		<div class="flex items-center space-x-4">
-			<div class="flex space-x-2">
+			<div class="flex flex-wrap gap-2">
 				{#if artWork.status === ArtWorkStatus.TO_SELL}
 					<span class="inline-flex w-20 items-center justify-center rounded-full bg-lime-100 px-2.5 py-0.5 text-lime-700">
 						<p class="whitespace-nowrap text-sm">À vendre</p>
@@ -133,6 +140,14 @@
 					<span class="inline-flex w-32 items-center justify-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-700">
 						<p class="whitespace-nowrap text-sm">Print disponible</p>
 					</span>
+				{/if}
+				{#if canContact}
+					<a
+						href="/contact"
+						class="inline-flex items-center whitespace-nowrap rounded-full bg-gray-900 px-3 py-0.5 text-sm text-white transition-colors hover:bg-gray-700"
+					>
+						{$t('artWork.contact')}
+					</a>
 				{/if}
 			</div>
 		</div>
