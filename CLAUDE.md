@@ -64,5 +64,5 @@ Read artwork lists from the rendered gallery (see `artworkLinks` in `e2e/artwork
 ## Gotchas
 
 - Artwork images are gitignored (`static/assets/paintings`, …) and served from R2 in production: tests and screenshots see a grey placeholder by design.
-- `/project` and `/about` are linked but have no route. They are listed in `e2e/known-issues.ts`; remove an entry once its page exists.
+- A page that is linked or in the sitemap but has no route yet goes in `e2e/known-issues.ts` (currently empty); remove the entry once the page exists.
 - Screenshot baselines are Linux renders (`*-linux.png`) from the developer machine. The Cloudflare build (`pnpm build:ci`) runs every functional test but skips screenshots, so they guard only local runs.

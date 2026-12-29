@@ -5,7 +5,7 @@
 </script>
 
 <Seo
-	title="A propos - Aloïs Lamotte"
+	title="À propos - Aloïs Lamotte"
 	description="Page dédiée à la description de l'artiste Aloïs Lamotte"
 	image={`${PUBLIC_STATIC_ASSET_BASE_URL}/paintings/perception_preview.jpg`}
 />
@@ -20,7 +20,7 @@
 			/>
 		</figure>
 		<section class="basis-full sm:basis-1/2 lg:basis-3/5 2xl:basis-2/3">
-			<h1 class="pb-8 pt-2 text-center text-3xl font-medium sm:pb-16 sm:text-5xl">A propos de moi</h1>
+			<h1 class="pb-8 pt-2 text-center text-3xl font-medium sm:pb-16 sm:text-5xl">À propos de moi</h1>
 			<p class="pt-2">Bonjour,</p>
 			<p class="pt-2">
 				Je suis architecte DE, designer, et artiste française basée en Bretagne dans le Morbihan. Mon travail pluridisciplinaire vise à améliorer le quotidien à
