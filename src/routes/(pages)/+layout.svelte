@@ -10,12 +10,17 @@
 	let isIllustrationPage = $derived($page.url.pathname.startsWith('/illustration/'));
 </script>
 
-{#if !isPaintingPage && !isIllustrationPage}
-	<Header />
-{/if}
-
-{@render children()}
-
-{#if !isPaintingPage && !isIllustrationPage}
-	<Footer />
+{#if isPaintingPage || isIllustrationPage}
+	{@render children()}
+{:else}
+	<!-- Keeps the footer at the bottom of the window when the page is short. -->
+	<div class="flex min-h-svh flex-col">
+		<div class="grow">
+			<Header />
+			{@render children()}
+		</div>
+		<div>
+			<Footer />
+		</div>
+	</div>
 {/if}

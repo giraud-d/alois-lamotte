@@ -99,3 +99,12 @@ test('footer Instagram link and burger button have a 44 px touch target', async 
 		expect(hits).toEqual([true, true, true, true]);
 	}
 });
+
+test('footer sits at the bottom of the window when the page is short', async ({ page }) => {
+	const { width } = page.viewportSize()!;
+	await page.setViewportSize({ width, height: 1600 });
+	await page.goto('/contact');
+	const bottom = await page.getByRole('contentinfo').evaluate((el) => el.getBoundingClientRect().bottom);
+	expect(bottom).toBeCloseTo(1600, 0);
+	expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(1600);
+});
