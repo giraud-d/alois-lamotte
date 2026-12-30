@@ -78,6 +78,21 @@ test('every sitemap URL responds 200', async ({ page, request }) => {
 	}
 });
 
+test('sitemap lists every artwork of the galleries', async ({ page, request }) => {
+	test.skip(isMobile(page), 'viewport-independent');
+	const xml = await (await request.get('/sitemap.xml')).text();
+
+	for (const gallery of ['/painting', '/illustration']) {
+		await page.goto(gallery);
+		const links = await page.getByRole('button', { name: /^Voir les détails de l'œuvre / }).evaluateAll((els) => els.map((el) => el.getAttribute('href')!));
+		expect(links.length).toBeGreaterThan(0);
+		expect(
+			links.filter((link) => !xml.includes(`<loc>https://alois-lamotte.com${link}</loc>`)),
+			'artworks missing from static/sitemap.xml'
+		).toEqual([]);
+	}
+});
+
 test('footer Instagram link and burger button have a 44 px touch target', async ({ page }) => {
 	await page.goto('/contact');
 	const targets = [page.getByRole('contentinfo').getByRole('link', { name: /Instagram/ })];
